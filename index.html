@@ -50,10 +50,10 @@ button:disabled{opacity:.55;cursor:wait}
 @keyframes stamp{from{transform:rotate(-12deg) scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.stage.feed,.stamp,.seg i{animation:none;transition:none}}
 /* ---------- paper (A4 @ 794x1123) ---------- */
-.paper{width:794px;height:1123px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;padding:50px 62px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.paper{width:794px;height:1123px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;padding:42px 62px 38px;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .paper>*{flex-shrink:0}
 .paper .sp{flex:1 1 0;min-height:0}
-.paper .wm{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(2.6);opacity:.07;pointer-events:none}
+.paper .wm{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(2.6);opacity:.16;pointer-events:none}
 .paper .hd{display:flex;justify-content:space-between;align-items:center}
 .paper .addr{text-align:right;font-size:12.5px;line-height:19px}
 .paper .addr b{font-size:12.5px}
@@ -61,7 +61,7 @@ button:disabled{opacity:.55;cursor:wait}
 .lgt{font:700 30px/1 Arial,sans-serif;color:#1a1a1a;letter-spacing:-.5px}
 .lgt i{font-style:normal;color:#d9322e}
 .lgs{font-size:14px;letter-spacing:5px;color:#444;margin-top:3px;padding-left:2px}
-.paper .rule{height:5px;background:#6b2a2a;margin:34px 0 14px}
+.paper .rule{height:5px;background:#6b2a2a;margin:24px 0 12px}
 .paper .rule.b{margin:12px 0 0;border-top:1px solid #6b2a2a;border-bottom:3px solid #6b2a2a;background:none;height:7px}
 .paper h2{line-height:28px;text-align:center;font-size:22px;margin:0 0 20px;letter-spacing:.5px}
 .paper .meta{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:12px}
@@ -69,14 +69,14 @@ button:disabled{opacity:.55;cursor:wait}
 .gt{width:100%;border-collapse:separate;border-spacing:0;border-top:1px solid #555;border-left:1px solid #555;font-size:13.5px}
 .gt th{background:#70ad47;color:#fff;padding:7px 8px;text-align:center;border-right:1px solid #555;border-bottom:1px solid #555}
 .gt td{border-right:1px solid #555;border-bottom:1px solid #555;padding:7px 8px;vertical-align:top;line-height:20px}
-.gt+.gt{margin-top:22px}
+.gt+.gt{margin-top:16px}
 .paper td{white-space:pre-line;word-break:break-word}
 .items th{text-align:left}.items td.r,.items th.r{text-align:right}
 .items td{background:#e6f0da}
 .items tr.tot td{background:#c9e0b4;font-weight:700}
-.pls{text-align:center;font-weight:700;margin:26px 0}
+.pls{text-align:center;font-weight:700;margin:16px 0}
 .sig{align-self:flex-end;margin:16px 8px 26px 0;text-align:left;font-size:14px;line-height:22px}
-.sig div:first-child{margin:56px 0 4px}
+.sig div:first-child{margin:46px 0 4px}
 .thx{text-align:center;font-style:italic;font-size:14px;margin-top:6px}
 .rc{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-top:1px solid #555;border-left:1px solid #555;font-size:14px}
 .rc td{border-right:1px solid #555;border-bottom:1px solid #555;padding:11px 12px;height:46px;vertical-align:middle;word-break:break-word}
@@ -192,14 +192,19 @@ select option{background:#0a2a3d;color:#fff}
 @media(max-width:560px){.hwrap{padding-bottom:max(120px,env(safe-area-inset-bottom))}}
 /* energy skyline sits above the clouds and is never cropped at the top */
 .sky{z-index:1;height:max(46vh,26.7vw)}
-.sunx{position:absolute;top:2px;left:calc(max(0px,(100vw - 1240px)/2) + 251px);width:64px;height:64px;overflow:visible;filter:drop-shadow(0 0 7px rgba(245,197,66,.5))}
-.sunx .rays{fill:none;stroke:#f5c542;stroke-width:2.6;stroke-linecap:round;transform-origin:32px 32px;animation:sunspin 18s linear infinite}
-.sunx circle{fill:#f5c542;transform-box:fill-box;transform-origin:center;animation:sunpulse 3.6s ease-in-out infinite}
-@keyframes sunpulse{50%{transform:scale(1.05)}}
-@keyframes sunspin{to{transform:rotate(1turn)}}
-@media(max-width:860px){.sunx{top:0;left:auto;right:12px;width:46px;height:46px}}
-@media(prefers-reduced-motion:reduce){.sunx .rays,.sunx circle{animation:none}}
 .sky .ln.pv{fill:rgba(50,130,225,.30)}.sky .gl{fill:none;stroke:#9bd6ff;stroke-width:1;stroke-opacity:.75}
+.items tr.adv td.r,.items tr.due td.r{font-weight:700}
+.items tr.adv td{background:#a9d18e}.items tr.due td{background:#f4b183}
+.sun{fill:#f5c542;transform:none;animation:sunglow 5s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(245,197,66,.55))}
+@keyframes sunglow{0%,100%{fill-opacity:.92}50%{fill-opacity:.42}}
+.lane{position:fixed;left:0;right:0;top:0;height:120px;overflow:hidden;pointer-events:none;z-index:1}body.home .lane{display:none}
+.paper.tight{padding-top:34px}.paper.tight .rule{margin:16px 0 8px}.paper.tight h2{margin-bottom:8px}.paper.tight .gt+.gt{margin-top:10px}.paper.tight .gt td,.paper.tight .gt th{padding-top:5px;padding-bottom:5px}.paper.tight .pls{margin:10px 0}
+.paper.tighter .gt td,.paper.tighter .gt th{padding-top:3px;padding-bottom:3px}.paper.tighter .hd .logo{height:50px}
+.foot{position:relative;flex:none;height:190px}
+.foot .sig{position:absolute;right:8px;bottom:62px;margin:0}
+.foot .rsig{position:absolute;left:0;bottom:62px;margin:0}
+.foot .thx{position:absolute;left:0;right:0;bottom:20px;margin:0}
+.foot .rule.b{position:absolute;left:0;right:0;bottom:0;margin:0!important}
 /* splash: logo link + drifting clouds */
 .clouds.gc{position:fixed;height:46vh}body.home .clouds.gc{display:none}
 .lk{display:block;border-radius:24px;transition:transform .3s}.lk:hover,.lk:focus-visible{transform:scale(1.05)}
@@ -244,13 +249,13 @@ select option{background:#0a2a3d;color:#fff}
 <path class="ln" d="M560 300V170M650 300V200"/>
 <g class="rot ln" style="transform-origin:560px 170px"><path d="M560 170V105M560 170L616 202M560 170L504 202"/></g>
 <g class="rot s ln" style="transform-origin:650px 200px"><path d="M650 200V155M650 200L689 222M650 200L611 222"/></g>
+
 <circle class="sun" cx="930" cy="80" r="22"/>
 <path class="ln fl pv" d="M800 295L845 265H905L860 295ZM895 295L940 265H1000L955 295Z"/><path class="gl" d="M810.0 295.0L855.0 265.0M820.0 295.0L865.0 265.0M830.0 295.0L875.0 265.0M840.0 295.0L885.0 265.0M850.0 295.0L895.0 265.0M811.2 287.5L871.2 287.5M822.5 280.0L882.5 280.0M833.8 272.5L893.8 272.5M905.0 295.0L950.0 265.0M915.0 295.0L960.0 265.0M925.0 295.0L970.0 265.0M935.0 295.0L980.0 265.0M945.0 295.0L990.0 265.0M906.2 287.5L966.2 287.5M917.5 280.0L977.5 280.0M928.8 272.5L988.8 272.5"/>
 <g class="rot s r" style="transform-origin:1150px 245px"><circle cx="1150" cy="245" r="34" fill="none" stroke="#0b5d86" stroke-width="9" stroke-dasharray="8.9 8.9"/><circle class="ln" cx="1150" cy="245" r="27"/><circle class="ln" cx="1150" cy="245" r="8"/></g>
 </svg>
 
 <div class="clouds gc" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="cloud2" viewBox="0 0 200 80"><g fill="currentColor"><circle cx="55" cy="50" r="24"/><circle cx="92" cy="36" r="30"/><circle cx="132" cy="47" r="26"/><circle cx="163" cy="56" r="17"/><rect x="38" y="52" width="140" height="24" rx="12"/></g></symbol></svg>
-<svg class="sunx" viewBox="0 0 64 64"><path class="rays" d="M51.0 32.0L59.0 32.0M48.5 41.5L55.4 45.5M41.5 48.5L45.5 55.4M32.0 51.0L32.0 59.0M22.5 48.5L18.5 55.4M15.5 41.5L8.6 45.5M13.0 32.0L5.0 32.0M15.5 22.5L8.6 18.5M22.5 15.5L18.5 8.6M32.0 13.0L32.0 5.0M41.5 15.5L45.5 8.6M48.5 22.5L55.4 18.5"/><circle cx="32" cy="32" r="12"/></svg>
 <svg class="cl" style="top:4%;width:320px;--d:110s;--dl:-25s;--o:.30"><use href="#cloud2"/></svg>
 <svg class="cl" style="top:16%;width:200px;--d:75s;--dl:-55s;--o:.11"><use href="#cloud2"/></svg>
 <svg class="cl" style="top:28%;width:360px;--d:130s;--dl:-95s;--o:.09"><use href="#cloud2"/></svg>
@@ -258,6 +263,10 @@ select option{background:#0a2a3d;color:#fff}
 <svg class="cl" style="top:36%;width:240px;--d:100s;--dl:-70s;--o:.08"><use href="#cloud2"/></svg>
 <svg class="cl" style="top:1%;width:230px;--d:88s;--dl:-60s;--o:.26"><use href="#cloud2"/></svg>
 <svg class="cl" style="top:22%;width:170px;--d:68s;--dl:-35s;--o:.12"><use href="#cloud2"/></svg></div>
+<div class="lane" id="lane" aria-hidden="true">
+<svg class="cl" style="top:6px;width:280px;--d:96s;--dl:-18s;--o:.55"><use href="#cloud2"/></svg>
+<svg class="cl" style="top:22px;width:200px;--d:74s;--dl:-52s;--o:.5"><use href="#cloud2"/></svg>
+<svg class="cl" style="top:-6px;width:340px;--d:120s;--dl:-86s;--o:.45"><use href="#cloud2"/></svg></div>
 <div class="app">
   <section>
     <header class="ah"><a class="ab" href="https://www.ben-sol.net" target="_blank" rel="noopener" aria-label="Benchmark Solutions website"><img data-logo alt="Benchmark Solutions"></a><span class="av"></span><div class="at"><p class="ak">Energy &middot; Environment &middot; Safety &middot; Assurance</p><h1>Invoice &amp; Money Receipt</h1></div><button class="hb" id="homeLink">&larr; Home</button></header>
@@ -303,13 +312,13 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAACSCAYAAAAgnjJvAA
 const ST={co:'Benchmark Solutions',addr1:'Ventura Iconia, Level 3, Holding 37 Road No. 11,',addr2:'Banani, Dhaka 1213',addrR:'Ventura Iconia, Block H, Level 3, Holding 37<br>Road No. 11, Banani, Dhaka 1213',phone:'+8801777542292',email:'info@ben-sol.net',web:'www.ben-sol.net',
  accName:'Benchmark Solutions',accNo:'1011070488986',bank:'Eastern Bank Limited',branch:'Principal Branch',routing:'095275358',swift:'EBLDBDDH002',tin:'327000133329',bin:'001560352-0301',signer:'Md Solayman Kawsher',title:'CEO, Benchmark Solutions',vat:'15'};
 const STAT=[['accName','Account Name'],['accNo','Account no'],['bank','Bank'],['branch','Branch'],['routing','Routing Number'],['swift','Swift code'],['tin','TIN'],['bin','BIN'],['signer','Signatory name'],['title','Signatory title']];
-const S={type:'invoice',gen:null,touched:{},f:{date:today(),name:'',address:'',office:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
+const S={type:'invoice',gen:null,touched:{},f:{date:today(),name:'',address:'',office:'',advance:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
 const FIELDS={
- invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text']],
+ invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text'],['advance','Advance received at work order (optional)','text','e.g. 20000']],
  receipt:[['name','Received from','text','ABC Company Ltd.'],['address','Factory address (optional)','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['purpose','Purpose of payment (auto)','ta'],['amount','Amount (BDT)','text'],['account','Account','text'],['method','Payment method','sel',[['Cash','Cash'],['Cheque','Cheque']]],['chq','Cheque / reference no.','text']]
 };
 function money(){const f=S.f,a=parseFloat(String(f.amount).replace(/,/g,''))||0,v=parseFloat(f.vat)||0;let base,vat,total;
- if(f.mode==='incl'){total=a;base=Math.round(total/(1+v/100));vat=total-base}else{base=a;vat=Math.round(base*v/100);total=base+vat}return{a,base,vat,total}}
+ if(f.mode==='incl'){total=a;base=Math.round(total/(1+v/100));vat=total-base}else{base=a;vat=Math.round(base*v/100);total=base+vat}const adv=parseFloat(String(f.advance||'').replace(/,/g,''))||0;return{a,base,vat,total,adv,due:Math.max(0,total-adv)}}
 const fname=()=>{const c=(S.f.code||'DOC').replace(/[^\w-]+/g,'_');return (S.type==='invoice'?'invoice_':'money_receipt_')+c+'.pdf'};
 function autos(){const f=S.f,t=S.touched,n=f.name.trim();
  if(!t.code)f.code=abbr(n);
@@ -326,12 +335,12 @@ function paperHTML(){const f=S.f,m=money();
  <table class="gt"><tr><th style="width:50%">Bill To</th><th>Payment to</th></tr><tr><td><b>${esc(f.name)}</b>${f.address.trim()?'<br>Factory: '+esc(f.address):''}${f.office.trim()?'<br>Office: '+esc(f.office):''}</td><td><b>${esc(ST.co)}</b><br>${ST.addr1}<br>${ST.addr2}<br>Phone: ${esc(ST.phone)}</td></tr></table>
  <table class="gt"><tr><th colspan="2">Account details</th></tr><tr><td style="width:50%">Account Name: <b>${esc(ST.accName)}</b><br>Account no: <b>${esc(ST.accNo)}</b><br>Bank: <b>${esc(ST.bank)}</b></td><td>Branch: <b>${esc(ST.branch)}</b><br>Routing Number: <b>${esc(ST.routing)}</b><br>Swift code: <b>${esc(ST.swift)}</b></td></tr><tr><td>TIN number</td><td>${esc(ST.tin)}</td></tr><tr><td>BIN number</td><td>${esc(ST.bin)}</td></tr></table>
  <table class="gt items"><tr><th style="width:64px;text-align:center">Sl No.</th><th>Item Description</th><th class="r" style="width:130px">Cost (BDT)</th></tr>
- <tr><td style="text-align:center;vertical-align:middle"><b>1</b></td><td style="height:52px">${esc(f.desc)}</td><td class="r"><b>${num(m.base)}</b></td></tr>
+ <tr><td style="text-align:center;vertical-align:middle"><b>1</b></td><td style="height:40px">${esc(f.desc)}</td><td class="r"><b>${num(m.base)}</b></td></tr>
  <tr><td style="text-align:center;vertical-align:middle"><b>2</b></td><td>Vat (${esc(f.vat)}%)</td><td class="r"><b>${num(m.vat)}</b></td></tr>
- <tr class="tot"><td>Total</td><td style="text-align:center">${esc(taka(m.total))}</td><td class="r">${num(m.total)}</td></tr></table>
+ <tr class="tot"><td>Total</td><td style="text-align:center">${esc(taka(m.total))}</td><td class="r">${num(m.total)}</td></tr>${m.adv?`<tr class="adv"><td colspan="2">Amount received during work order (advance)</td><td class="r">${num(m.adv)}</td></tr><tr class="due"><td colspan="2"><b>Amount payable now</b> (Total − Advance)${m.due?`<br><span style="font-size:12px">${esc(taka(m.due))}</span>`:''}</td><td class="r">${m.due?num(m.due):'0'}</td></tr>`:''}</table>
  <div class="pls">Please send the payment at your earliest convenience</div>
- <div class="sp"></div><div class="sig"><div>_____________________</div><div>${esc(ST.signer)}<br>${esc(ST.title)}</div></div>
- <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div>`;
+ <div class="sp"></div><div class="foot"><div class="sig"><div>_____________________</div><div>${esc(ST.signer)}<br>${esc(ST.title)}</div></div>
+ <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`;
  const cash=f.method==='Cash',cell=(on)=>on&&m.a?`BDT ${fmtNum(m.a)}`:'';
  return `<div class="paper">${wm}${head(ST.addrR)}<h2>MONEY RECEIPT</h2>
  <div style="margin-bottom:12px">Date: ${esc(fmtDate(f.date))}</div>
@@ -340,9 +349,9 @@ function paperHTML(){const f=S.f,m=money();
  <div class="amt"><div>Amount Paid:</div><div><b>BDT ${m.a?fmtNum(m.a):''}</b></div></div>
  <div class="how"><div><div>Cash</div><div>${cell(cash)}</div></div><div><div>Cheque</div><div>${!cash?esc(f.chq)+(f.chq?' · ':'')+cell(true):''}</div></div></div></div>
  <div style="margin-top:34px">Amount Received By: <b>Benchmark Solutions</b></div>
- <div class="sp"></div><div class="rsig"><hr><b>Authorized signature (Recipient)</b></div>
- <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div>`}
-function renderPaper(){$('paperHost').innerHTML=paperHTML();fit()}
+ <div class="sp"></div><div class="foot"><div class="rsig"><hr><b>Authorized signature (Recipient)</b></div>
+ <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`}
+function renderPaper(){$('paperHost').innerHTML=paperHTML();const p=$('paperHost').firstElementChild,over=()=>{const q=p.querySelector('.sp');return !!q&&q.offsetHeight<8};if(over()){p.classList.add('tight');if(over())p.classList.add('tighter')}fit()}
 function fit(){const w=$('stage').clientWidth,s=w/794;if(!w)return;$('scaler').style.zoom=s;$('stage').style.height=(1123*s)+'px'}
 new ResizeObserver(fit).observe($('stage'));
 function buildForm(){
@@ -353,7 +362,7 @@ function buildForm(){
  $('stat').innerHTML=STAT.map(([k,l])=>`<label for="s_${k}">${l}</label><input id="s_${k}" value="${esc(ST[k])}">`).join('');
  STAT.forEach(([k])=>$('s_'+k).addEventListener('input',e=>{ST[k]=e.target.value;changed()}));
  calc()}
-function calc(){const m=money();$('calc').innerHTML=S.type==='invoice'?`Excl. VAT <b>${fmtNum(m.base)}</b> + VAT <b>${fmtNum(m.vat)}</b> = Total <b>${fmtNum(m.total)}</b> BDT<br>${esc(taka(m.total))}`:(m.a?esc(taka(m.a)):'Amount in words fills in automatically')}
+function calc(){const m=money();$('calc').innerHTML=S.type==='invoice'?`Excl. VAT <b>${fmtNum(m.base)}</b> + VAT <b>${fmtNum(m.vat)}</b> = Total <b>${fmtNum(m.total)}</b> BDT<br>${esc(taka(m.total))}${m.adv?`<br>Advance <b>${fmtNum(m.adv)}</b> → payable now <b>${fmtNum(m.due)}</b> BDT`:''}`:(m.a?esc(taka(m.a)):'Amount in words fills in automatically')}
 function onIn(k,v){S.f[k]=v;if(['code','invNo','desc','purpose'].includes(k))S.touched[k]=true;
  if(k==='name'||k==='code'){S.touched.code=k==='code'?true:S.touched.code;autos();['code','invNo','desc','purpose'].forEach(x=>{const e=$('f_'+x);if(e&&e.value!==S.f[x])e.value=S.f[x]})}
  changed()}
@@ -405,7 +414,7 @@ $('homeLink').onclick=()=>{document.body.classList.add('home');FX.start();scroll
 let PF=false;
 function printDoc(){
  const css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n');
- const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+fname().replace('.pdf','')+'</title><style>'+css+'</style><style>html,body{background:#fff!important;margin:0}#printHost{display:block!important}#printHost .paper{width:210mm;height:296.5mm;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><div id="printHost">'+paperHTML()+'</div></body></html>';
+ const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+fname().replace('.pdf','')+'</title><style>'+css+'</style><style>html,body{background:#fff!important;margin:0}#printHost{display:block!important}#printHost .paper{width:210mm;height:296.5mm;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><div id="printHost">'+$('paperHost').innerHTML+'</div></body></html>';
  const old=document.getElementById('printFrame');if(old)old.remove();
  const fr=document.createElement('iframe');fr.id='printFrame';fr.setAttribute('aria-hidden','true');fr.title='print';
  fr.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0';
@@ -416,6 +425,8 @@ function printDoc(){
 $('pr').onclick=printDoc;
 addEventListener('beforeprint',()=>{$('printHost').innerHTML=paperHTML()});
 addEventListener('afterprint',()=>{$('printHost').innerHTML=''});
+function placeLane(){const sun=document.querySelector('.sun'),ln=document.getElementById('lane');if(!sun||!ln)return;const r=sun.getBoundingClientRect();if(r.width)ln.style.top=(r.top+r.height/2-60)+'px'}
+new ResizeObserver(placeLane).observe(document.querySelector('.sky'));addEventListener('resize',placeLane);placeLane();
 buildForm();autos();changed();FX.start();
 </script>
 </body>
