@@ -208,6 +208,7 @@ select option{background:#0a2a3d;color:#fff}
 .foot .rsig{position:absolute;left:0;bottom:62px;margin:0}
 .foot .thx{position:absolute;left:0;right:0;bottom:20px;margin:0}
 .foot .rule.b{position:absolute;left:0;right:0;bottom:0;margin:0!important}
+.paper h2{margin-bottom:calc(20px + var(--g,0px))}.paper .meta{margin-bottom:calc(12px + var(--g,0px))}.gt+.gt{margin-top:calc(16px + var(--g,0px))}.paper .pls{margin:calc(16px + var(--g,0px)) 0 16px}
 /* splash: logo link + drifting clouds */
 .clouds.gc{position:fixed;height:46vh}body.home .clouds.gc{display:none}
 .lk{display:block;border-radius:24px;transition:transform .3s}.lk:hover,.lk:focus-visible{transform:scale(1.05)}
@@ -331,15 +332,15 @@ function autos(){const f=S.f,t=S.touched,n=f.name.trim();
 function logo(){return `<img class="logo" src="${LOGO}" alt="Benchmark Solutions">`}
 function logoOld(){return `<div class="lg"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M24 7C9 9 6 31 16 41c4 4 2 9 4 14h19c2-8 12-10 12-23C51 16 40 5 24 7z" fill="none" stroke="#8fc0d2" stroke-width="1.6"/><path d="M11 11l19 20M30 31L11 45" stroke="#999" stroke-width="1"/><circle cx="10" cy="10" r="4" fill="#3aa845"/><circle cx="31" cy="31" r="7.5" fill="#2e7fe8"/><circle cx="11" cy="45" r="4" fill="#a3262a"/></svg><div><div class="lgt">B<i>e</i>nchm<i>a</i>rk</div><div class="lgs">Solutions</div></div></div>`}
 const head=addr=>`<div class="hd">${logo()}<div class="addr"><b>${ST.co}</b><br>${addr}<br>Phone: ${esc(ST.phone)}<br>E-mail: ${esc(ST.email)}<br>Website: ${esc(ST.web)}</div></div><div class="rule"></div>`;
-function paperHTML(){const f=S.f,m=money();
+function paperHTML(){const f=S.f,m=money(),noVat=!(parseFloat(f.vat)>0);
  const wm=`<div class="wm">${logo()}</div>`;
  if(S.type==='invoice')return `<div class="paper">${wm}${head(ST.addr1+'<br>'+ST.addr2)}<h2>INVOICE</h2>
  <div class="meta"><span>Invoice No.: ${esc(f.invNo)}</span><span>Date: ${esc(fmtDate(f.date))}</span></div>
  <table class="gt"><tr><th style="width:50%">Bill To</th><th>Payment to</th></tr><tr><td><b>${esc(f.name)}</b>${f.address.trim()?'<br>Factory: '+esc(f.address):''}${f.office.trim()?'<br>Office: '+esc(f.office):''}</td><td><b>${esc(ST.co)}</b><br>${ST.addr1}<br>${ST.addr2}<br>Phone: ${esc(ST.phone)}</td></tr></table>
- <table class="gt"><tr><th colspan="2">Account details</th></tr><tr><td style="width:50%">Account Name: <b>${esc(ST.accName)}</b><br>Account no: <b>${esc(ST.accNo)}</b><br>Bank: <b>${esc(ST.bank)}</b></td><td>Branch: <b>${esc(ST.branch)}</b><br>Routing Number: <b>${esc(ST.routing)}</b><br>Swift code: <b>${esc(ST.swift)}</b></td></tr><tr><td>TIN number</td><td>${esc(ST.tin)}</td></tr><tr><td>BIN number</td><td>${esc(ST.bin)}</td></tr></table>
+ <table class="gt"><tr><th colspan="2">Account details</th></tr><tr><td style="width:50%">Account Name: <b>${esc(ST.accName)}</b><br>Account no: <b>${esc(ST.accNo)}</b><br>Bank: <b>${esc(ST.bank)}</b></td><td>Branch: <b>${esc(ST.branch)}</b><br>Routing Number: <b>${esc(ST.routing)}</b><br>Swift code: <b>${esc(ST.swift)}</b></td></tr>${noVat?'':`<tr><td>TIN number</td><td>${esc(ST.tin)}</td></tr><tr><td>BIN number</td><td>${esc(ST.bin)}</td></tr>`}</table>
  <table class="gt items"><tr><th style="width:64px;text-align:center">Sl No.</th><th>Item Description</th><th class="r" style="width:130px">Cost (BDT)</th></tr>
  <tr><td style="text-align:center;vertical-align:middle"><b>1</b></td><td style="height:40px">${esc(f.desc)}</td><td class="r"><b>${num(m.base)}</b></td></tr>
- <tr><td style="text-align:center;vertical-align:middle"><b>2</b></td><td>Vat (${esc(f.vat)}%)</td><td class="r"><b>${num(m.vat)}</b></td></tr>
+ ${noVat?'':`<tr><td style="text-align:center;vertical-align:middle"><b>2</b></td><td>Vat (${esc(f.vat)}%)</td><td class="r"><b>${num(m.vat)}</b></td></tr>`}
  <tr class="tot"><td>Total</td><td style="text-align:center">${esc(taka(m.total))}</td><td class="r">${num(m.total)}</td></tr>${m.adv?`<tr class="adv"><td colspan="2">Amount received during work order (advance)</td><td class="r">${num(m.adv)}</td></tr><tr class="due"><td colspan="2"><b>Amount payable now</b> (Total − Advance)${m.due?`<br><span style="font-size:12px">${esc(taka(m.due))}</span>`:''}</td><td class="r">${m.due?num(m.due):'0'}</td></tr>`:''}</table>
  <div class="pls">Please send the payment at your earliest convenience</div>
  <div class="sp"></div><div class="foot"><div class="sig"><div>_____________________</div><div>${esc(ST.signer)}<br>${esc(ST.title)}</div></div>
@@ -354,7 +355,7 @@ function paperHTML(){const f=S.f,m=money();
  <div style="margin-top:34px">Amount Received By: <b>Benchmark Solutions</b></div>
  <div class="sp"></div><div class="foot"><div class="rsig"><hr><b>Authorized signature (Recipient)</b></div>
  <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`}
-function renderPaper(){$('paperHost').innerHTML=paperHTML();const p=$('paperHost').firstElementChild,over=()=>{const q=p.querySelector('.sp');return !!q&&q.offsetHeight<8};if(over()){p.classList.add('tight');if(over())p.classList.add('tighter')}fit()}
+function renderPaper(){$('paperHost').innerHTML=paperHTML();const p=$('paperHost').firstElementChild,over=()=>{const q=p.querySelector('.sp');return !!q&&q.offsetHeight<8};if(over()){p.classList.add('tight');if(over())p.classList.add('tighter')}else if(S.type==='invoice'){const q=p.querySelector('.sp');p.style.setProperty('--g',Math.max(0,Math.min(34,Math.floor((q.offsetHeight-50)/5)))+'px')}fit()}
 function fit(){const w=$('stage').clientWidth,s=w/794;if(!w)return;$('scaler').style.zoom=s;$('stage').style.height=(1123*s)+'px'}
 new ResizeObserver(fit).observe($('stage'));
 function buildForm(){
