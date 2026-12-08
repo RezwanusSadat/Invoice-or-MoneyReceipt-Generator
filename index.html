@@ -319,10 +319,10 @@ const ST={co:'Benchmark Solutions',addr1:'Ventura Iconia, Level 3, Holding 37 Ro
  accName:'Benchmark Solutions',accNo:'1011070488986',bank:'Eastern Bank Limited',branch:'Principal Branch',routing:'095275358',swift:'EBLDBDDH002',tin:'327000133329',bin:'001560352-0301',signer:'Md Solayman Kawsher',title:'CEO, Benchmark Solutions',vat:'15'};
 const ST0=Object.assign({},ST);
 const STAT=[['accName','Account Name'],['accNo','Account no'],['bank','Bank'],['branch','Branch'],['routing','Routing Number'],['swift','Swift code'],['tin','TIN'],['bin','BIN'],['signer','Signatory name'],['title','Signatory title']];
-const S={type:'invoice',gen:null,touched:{},f:{date:today(),name:'',address:'',office:'',advance:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
+const S={type:'invoice',gen:null,touched:{},f:{date:today(),name:'',address:'',office:'',advance:'',recNo:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
 const FIELDS={
  invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text'],['advance','Advance received at work order (optional)','text','e.g. 20000']],
- receipt:[['name','Received from','text','ABC Company Ltd.'],['address','Factory address (optional)','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['purpose','Purpose of payment (auto)','ta'],['amount','Amount (BDT)','text'],['account','Account','text'],['method','Payment method','sel',[['Cash','Cash'],['Cheque','Cheque']]],['chq','Cheque / reference no.','text']]
+ receipt:[['name','Received from','text','ABC Company Ltd.'],['address','Factory address (optional)','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['recNo','Money receipt number (auto)','text'],['purpose','Purpose of payment (auto)','ta'],['amount','Amount (BDT)','text'],['account','Account','text'],['method','Payment method','sel',[['Cash','Cash'],['Cheque','Cheque']]],['chq','Cheque / reference no.','text']]
 };
 const F0=JSON.stringify(S.f);
 function resetAll(){S.f=JSON.parse(F0);S.f.date=today();S.touched={};Object.assign(ST,ST0);buildForm();autos();changed();$('msg').textContent='Form reset to defaults.';const n=$('f_name');if(n)n.focus({preventScroll:true})}
@@ -332,6 +332,7 @@ const fname=()=>{const c=(S.f.code||'DOC').replace(/[^\w-]+/g,'_');return (S.typ
 function autos(){const f=S.f,t=S.touched,n=f.name.trim();
  if(!t.code)f.code=abbr(n);
  if(!t.invNo)f.invNo=f.code?f.code+'-EA-01':'';
+ if(!t.recNo)f.recNo=f.code?f.code+'-MR-01':'';
  if(!t.desc)f.desc=n?'Energy assessment of newly installed equipment at '+n:'';
  if(!t.purpose)f.purpose=n?'Energy assessment of newly installed equipment at '+n:''}
 function logo(){return `<img class="logo" src="${LOGO}" alt="Benchmark Solutions">`}
@@ -352,7 +353,7 @@ function paperHTML(){const f=S.f,m=money(),noVat=!(parseFloat(f.vat)>0);
  <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`;
  const cash=f.method==='Cash',cell=(on)=>on&&m.a?`BDT ${fmtNum(m.a)}`:'';
  return `<div class="paper">${wm}${head(ST.addrR)}<h2>MONEY RECEIPT</h2>
- <div style="margin-bottom:12px">Date: ${esc(fmtDate(f.date))}</div>
+ <div class="meta"><span>Money Receipt No.: ${esc(f.recNo)}</span><span>Date: ${esc(fmtDate(f.date))}</span></div>
  <table class="rc"><tr><td class="l">Amount Received from &nbsp;:</td><td><b>${esc(f.name)}</b></td></tr>${(f.address.trim()?`<tr><td class="l">Factory Address &nbsp;:</td><td>${esc(f.address)}</td></tr>`:'')+(f.office.trim()?`<tr><td class="l">Office Address &nbsp;:</td><td>${esc(f.office)}</td></tr>`:'')||'<tr><td class="l">Address &nbsp;:</td><td></td></tr>'}<tr><td class="l">Purpose of Payment &nbsp;:</td><td>${esc(f.purpose)}</td></tr><tr><td class="l">Amount in Words &nbsp;:</td><td><b>${esc(taka(m.a))}</b></td></tr></table>
  <div class="pay"><div class="c1"><span>Account${f.account?': <b>'+esc(f.account)+'</b>':''}</span></div><div class="c2">Payment Made by</div>
  <div class="amt"><div>Amount Paid:</div><div><b>BDT ${m.a?fmtNum(m.a):''}</b></div></div>
@@ -372,8 +373,8 @@ function buildForm(){
  STAT.forEach(([k])=>$('s_'+k).addEventListener('input',e=>{ST[k]=e.target.value;changed()}));
  calc()}
 function calc(){const m=money();$('calc').innerHTML=S.type==='invoice'?`Excl. VAT <b>${fmtNum(m.base)}</b> + VAT <b>${fmtNum(m.vat)}</b> = Total <b>${fmtNum(m.total)}</b> BDT<br>${esc(taka(m.total))}${m.adv?`<br>Advance <b>${fmtNum(m.adv)}</b> → payable now <b>${fmtNum(m.due)}</b> BDT`:''}`:(m.a?esc(taka(m.a)):'Amount in words fills in automatically')}
-function onIn(k,v){S.f[k]=v;if(['code','invNo','desc','purpose'].includes(k))S.touched[k]=true;
- if(k==='name'||k==='code'){S.touched.code=k==='code'?true:S.touched.code;autos();['code','invNo','desc','purpose'].forEach(x=>{const e=$('f_'+x);if(e&&e.value!==S.f[x])e.value=S.f[x]})}
+function onIn(k,v){S.f[k]=v;if(['code','invNo','recNo','desc','purpose'].includes(k))S.touched[k]=true;
+ if(k==='name'||k==='code'){S.touched.code=k==='code'?true:S.touched.code;autos();['code','invNo','recNo','desc','purpose'].forEach(x=>{const e=$('f_'+x);if(e&&e.value!==S.f[x])e.value=S.f[x]})}
  changed()}
 function changed(){$('msg').textContent='';$('fn').textContent=fname();calc();renderPaper()}
 function setType(t){S.type=t;$('seg').dataset.t=t;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));buildForm();changed();const st=$('stage');st.classList.remove('feed');void st.offsetWidth;st.classList.add('feed')}
