@@ -352,7 +352,7 @@ const ST={co:'Benchmark Solutions',addr1:'Ventura Iconia, Level 3, Holding 37 Ro
 const ST0=Object.assign({},ST);
 const STAT=[['accName','Account Name'],['accNo','Account no'],['bank','Bank'],['branch','Branch'],['routing','Routing Number'],['swift','Swift code'],['tin','TIN'],['bin','BIN'],['signer','Signatory name'],['title','Signatory title']];
 // ---- Cloudflare number sync: paste your Worker URL below (leave '' to work without sync) ----
-const SYNC={url:'https://bm-number-counter.rezwan-bensol.workers.dev',pad:3};
+const SYNC={url:'https://bm-number-counter.rezwan-bensol.workers.dev',pad:3,pass:false};
 const S={type:'invoice',gen:null,touched:{},lock:{},note:'',f:{date:today(),name:'',address:'',office:'',advance:'',recNo:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
 const FIELDS={
  invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text'],['advance','Advance received at work order (optional)','text','e.g. 20000']],
