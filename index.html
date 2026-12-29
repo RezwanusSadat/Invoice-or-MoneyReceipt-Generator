@@ -97,8 +97,11 @@ button:disabled{opacity:.55;cursor:wait}
 .pay .how>div{display:flex;flex:1;min-height:calc(52px + var(--rh,0px));border-bottom:1px solid #555}
 .pay .how>div:last-child{border-bottom:0}
 .pay .how>div>div{display:flex;align-items:center;padding:12px}
-.pay .how>div>div:first-child{flex:none;width:110px;border-right:1px solid #555;background:#eef5e8;font-weight:700}
+.pay .how>div>div:first-child{flex:none;width:136px;justify-content:space-between;gap:8px;border-right:1px solid #555;background:#eef5e8;font-weight:700}
 .pay .how>div>div:last-child{flex:1}
+.pay .how>div.on>div:last-child{background:#f4faee}
+.pay .tick{display:inline-block;width:26px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='100' viewBox='0 0 120 100'%3E%3Cpath d='M3 50C10 44 21 43 29 55C46 34 80 13 117 4C86 22 62 52 44 88C40 94 34 94 31 88C27 76 16 60 3 50Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center/contain;flex:none}
+.pay .chq{font-size:1.05em;letter-spacing:.04em}
 .rsig{align-self:flex-start;margin:16px 0 26px;font-size:14px}
 .rsig hr{border:0;border-top:2px solid #000;width:270px;margin:60px 0 12px}
 
@@ -237,6 +240,7 @@ button.rs{display:grid;place-items:center;padding:0;background:transparent;borde
 .da{display:flex;gap:6px}.da button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:600 13.5px 'Hind Siliguri',sans-serif}.da button:hover{background:#1b6fb8}
 #hmsg{margin-top:10px}
 #hbtn+.hb{margin-left:0}#hbtn[hidden]+.hb{margin-left:auto}
+.accrow{display:flex;gap:10px;align-items:center}.accrow input[type=checkbox]{width:24px;height:24px;padding:0;flex:none;accent-color:#1b6fb8;cursor:pointer}.accrow input[type=text]{flex:1;min-width:0}#f_account.dim{opacity:.5;background:rgba(0,0,0,.05)}
 </style>
 </head>
 <body class="home">
@@ -352,10 +356,10 @@ const ST0=Object.assign({},ST);
 const STAT=[['accName','Account Name'],['accNo','Account no'],['bank','Bank'],['branch','Branch'],['routing','Routing Number'],['swift','Swift code'],['tin','TIN'],['bin','BIN'],['signer','Signatory name'],['title','Signatory title']];
 // ---- Cloudflare number sync: paste your Worker URL below (leave '' to work without sync) ----
 const SYNC={url:'https://bm-number-counter.rezwan-bensol.workers.dev',pad:3};
-const S={type:'invoice',gen:null,touched:{},lock:{},note:'',f:{date:today(),name:'',address:'',office:'',advance:'',recNo:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
+const S={type:'invoice',gen:null,touched:{},lock:{},note:'',f:{date:today(),name:'',address:'',office:'',advance:'',recNo:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:ST.accNo+' ('+ST.bank+')',accOn:false,method:'Unknown',chq:''}};
 const FIELDS={
  invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text'],['advance','Advance received at work order (optional)','text','e.g. 20000']],
- receipt:[['name','Received from','text','ABC Company Ltd.'],['address','Factory address (optional)','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['recNo','Money receipt number (auto)','text'],['purpose','Purpose of payment (auto)','ta'],['amount','Amount (BDT)','text'],['account','Account','text'],['method','Payment method','sel',[['Cash','Cash'],['Cheque','Cheque']]],['chq','Cheque / reference no.','text']]
+ receipt:[['name','Received from','text','ABC Company Ltd.'],['address','Factory address (optional)','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['recNo','Money receipt number (auto)','text'],['purpose','Purpose of payment (auto)','ta'],['amount','Amount (BDT)','text'],['method','Payment method','sel',[['Unknown','Unknown'],['Cash','Cash'],['Cheque','Cheque']]],['account','Account','acc'],['chq','Cheque reference no. (leave blank if not known)','text','Reference number']]
 };
 const F0=JSON.stringify(S.f);
 function resetAll(){S.f=JSON.parse(F0);S.f.date=today();S.touched={};S.lock={};S.note='';seq={};seqKey='';Object.assign(ST,ST0);buildForm();autos();changed();$('msg').textContent='Form reset to defaults.';const n=$('f_name');if(n)n.focus({preventScroll:true})}
@@ -384,13 +388,13 @@ function paperHTML(){const f=S.f,m=money(),noVat=!(parseFloat(f.vat)>0);
  <div class="pls">Please send the payment at your earliest convenience</div>
  <div class="sp"></div><div class="foot"><div class="sig"><div>_____________________</div><div>${esc(ST.signer)}<br>${esc(ST.title)}</div></div>
  <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`;
- const cash=f.method==='Cash',cell=(on)=>on&&m.a?`BDT ${fmtNum(m.a)}`:'';
+ const cash=f.method==='Cash',chqOn=f.method==='Cheque';
  return `<div class="paper">${wm}${head(ST.addrR)}<h2>MONEY RECEIPT</h2>
  <div class="meta"><span>Money Receipt No.: ${esc(f.recNo)}</span><span>Date: ${esc(fmtDate(f.date))}</span></div>
  <table class="rc"><tr><td class="l">Amount Received from &nbsp;:</td><td><b>${esc(f.name)}</b></td></tr>${(f.address.trim()?`<tr><td class="l">Factory Address &nbsp;:</td><td>${esc(f.address)}</td></tr>`:'')+(f.office.trim()?`<tr><td class="l">Office Address &nbsp;:</td><td>${esc(f.office)}</td></tr>`:'')||'<tr><td class="l">Address &nbsp;:</td><td></td></tr>'}<tr><td class="l">Purpose of Payment &nbsp;:</td><td>${esc(f.purpose)}</td></tr><tr><td class="l">Amount in Words &nbsp;:</td><td><b>${esc(taka(m.a))}</b></td></tr></table>
- <div class="pay"><div class="c1"><span>Account${f.account?': <b>'+esc(f.account)+'</b>':''}</span></div><div class="c2">Payment Made by</div>
+ <div class="pay"><div class="c1"><span>Account${chqOn&&f.accOn&&f.account.trim()?': <b>'+esc(f.account.trim())+'</b>':''}</span></div><div class="c2">Payment Made by</div>
  <div class="amt"><div>Amount Paid:</div><div><b>BDT ${m.a?fmtNum(m.a):''}</b></div></div>
- <div class="how"><div><div>Cash</div><div>${cell(cash)}</div></div><div><div>Cheque</div><div>${!cash?esc(f.chq)+(f.chq?' · ':'')+cell(true):''}</div></div></div></div>
+ <div class="how"><div${cash?' class="on"':''}><div>Cash${cash?'<span class="tick"></span>':''}</div><div>${cash&&m.a?'<b>BDT '+fmtNum(m.a)+'</b>':''}</div></div><div${chqOn?' class="on"':''}><div>Cheque${chqOn?'<span class="tick"></span>':''}</div><div>${chqOn&&f.chq.trim()?'<b class="chq">'+esc(f.chq.trim())+'</b>':''}</div></div></div></div>
  <div class="rcv">Amount Received By: <b>Benchmark Solutions</b></div>
  <div class="sp"></div><div class="foot"><div class="rsig"><hr><b>Authorized signature (Recipient)</b></div>
  <div class="thx">Thanks for your great support and look forward to continuing our productive Partnership.</div><div class="rule b"></div></div></div>`}
@@ -399,9 +403,11 @@ function fit(){const w=$('stage').clientWidth,s=w/794;if(!w)return;$('scaler').s
 new ResizeObserver(fit).observe($('stage'));
 function buildForm(){
  $('form').innerHTML=FIELDS[S.type].map(([k,l,t,o])=>{const v=esc(S.f[k]);
-  const inp=t==='ta'?`<textarea id="f_${k}" rows="2"${o?` placeholder="${esc(o)}"`:''}>${v}</textarea>`:t==='sel'?`<select id="f_${k}">${o.map(([a,b])=>`<option value="${a}"${S.f[k]===a?' selected':''}>${b}</option>`).join('')}</select>`:`<input id="f_${k}" type="${t==='date'?'date':'text'}" value="${v}"${o?` placeholder="${esc(o)}"`:''} autocomplete="off">`;
+   if(t==='acc')return `<div id="accWrap"><label for="f_account">Show this bank account in the "Account" box (tick to include in PDF)</label><div class="accrow"><input type="checkbox" id="f_accOn" aria-label="Show in PDF"${S.f.accOn?' checked':''}><input id="f_account" type="text" value="${v}" autocomplete="off"></div></div>`;
+   const inp=t==='ta'?`<textarea id="f_${k}" rows="2"${o?` placeholder="${esc(o)}"`:''}>${v}</textarea>`:t==='sel'?`<select id="f_${k}">${o.map(([a,b])=>`<option value="${a}"${S.f[k]===a?' selected':''}>${b}</option>`).join('')}</select>`:`<input id="f_${k}" type="${t==='date'?'date':'text'}" value="${v}"${o?` placeholder="${esc(o)}"`:''} autocomplete="off">`;
   return `<label for="f_${k}">${l}</label>${inp}`}).join('')+'<div class="calc" id="calc"></div>';
  FIELDS[S.type].forEach(([k])=>{const el=$('f_'+k);el.addEventListener('input',()=>onIn(k,el.value))});
+  {const ao=$('f_accOn');if(ao)ao.addEventListener('change',()=>{S.f.accOn=ao.checked;changed()})}
  $('stat').innerHTML=STAT.map(([k,l])=>`<label for="s_${k}">${l}</label><input id="s_${k}" value="${esc(ST[k])}">`).join('');
  STAT.forEach(([k])=>$('s_'+k).addEventListener('input',e=>{ST[k]=e.target.value;changed()}));
  calc()}
@@ -409,7 +415,7 @@ function calc(){const m=money();$('calc').innerHTML=S.type==='invoice'?`Excl. VA
 function onIn(k,v){S.f[k]=v;if(['code','invNo','recNo','desc','purpose'].includes(k))S.touched[k]=true;
  if(k==='name'||k==='code'){S.touched.code=k==='code'?true:S.touched.code;autos();releaseLocks();autos();['code','invNo','recNo','desc','purpose'].forEach(x=>{const e=$('f_'+x);if(e&&e.value!==S.f[x])e.value=S.f[x]});scheduleSeq()}
  changed()}
-function changed(){$('msg').textContent='';$('fn').textContent=fname();calc();renderPaper()}
+function changed(){$('msg').textContent='';{const ch=S.f.method==='Cheque',q=$('f_chq'),w=$('accWrap');if(q){q.hidden=!ch;q.previousElementSibling.hidden=!ch}if(w){w.hidden=!ch;$('f_account').classList.toggle('dim',!S.f.accOn)}}$('fn').textContent=fname();calc();renderPaper()}
 function setType(t){S.type=t;$('seg').dataset.t=t;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));buildForm();changed();const st=$('stage');st.classList.remove('feed');void st.offsetWidth;st.classList.add('feed')}
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>setType(b.dataset.t));
 function browserSave(blob,name){
@@ -531,7 +537,7 @@ async function openDoc(id,act){hmsg('Opening…');
  try{const r=await api('/doc?id='+id),o=JSON.parse(r.data),k=normCode(r.k),fk=r.t==='invoice'?'invNo':'recNo';
   closeHist();
   if(document.body.classList.contains('home'))enter(r.t);else setType(r.t);
-  S.f=Object.assign(JSON.parse(F0),o.f);S.f.code=r.k;S.f[fk]=r.num;if(o.st)Object.assign(ST,o.st);
+  S.f=Object.assign(JSON.parse(F0),o.f);if(o.f&&o.f.accOn===undefined&&o.f.account)S.f.accOn=true;S.f.code=r.k;S.f[fk]=r.num;if(o.st)Object.assign(ST,o.st);
   S.touched={code:true,desc:true,purpose:true};S.touched[fk]=true;S.lock={};S.lock[r.t]={k,number:r.num};
   seq={};seqKey='';buildForm();changed();scheduleSeq();scrollTo(0,0);
   if(act==='download')$('go').click();else if(act==='print')printDoc()}
