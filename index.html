@@ -235,7 +235,6 @@ button.rs{display:grid;place-items:center;padding:0;background:transparent;borde
 .di{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:10px;padding:9px 11px;margin-bottom:8px}
 .bd{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#1b6fb8;margin-right:6px}.bd.receipt{background:#2f9e5b}
 .da{display:flex;gap:6px}.da button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:600 13.5px 'Hind Siliguri',sans-serif}.da button:hover{background:#1b6fb8}
-#hpass{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
 #hmsg{margin-top:10px}
 #hbtn+.hb{margin-left:0}#hbtn[hidden]+.hb{margin-left:auto}
 </style>
@@ -302,7 +301,7 @@ button.rs{display:grid;place-items:center;padding:0;background:transparent;borde
       <div class="seg" data-t="invoice" id="seg"><i></i><button class="on" data-t="invoice">Invoice</button><button data-t="receipt">Money Receipt</button></div>
       <div id="form"></div>
       <details><summary>Static details (defaults, edit if needed)</summary><div id="stat"></div>
-        <div id="sync" hidden><label for="syncPass">Cloud number sync: passcode</label><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="syncPass" type="password" autocomplete="off" placeholder="passcode"><button id="syncSave" type="button" class="pr" style="padding:8px 16px;font-size:14px">Save</button></div><div id="syncState" class="calc"></div></div></details>
+        <div id="sync" hidden><div id="syncState" class="calc"></div></div></details>
       <div class="btns">
         <div class="msg" id="msg" role="status"></div>
         <button class="go" id="go">Download PDF</button>
@@ -319,7 +318,6 @@ button.rs{display:grid;place-items:center;padding:0;background:transparent;borde
 <div class="hv" id="hv" hidden role="dialog" aria-modal="true" aria-label="Past invoices and money receipts">
  <div class="hp">
   <div class="hh"><span>Past invoices &amp; money receipts</span><button class="hb" id="hx" type="button">&#10005; Close</button></div>
-  <div id="hpass" hidden><input id="hpw" type="password" autocomplete="off" placeholder="passcode"><button class="pr" id="hpb" type="button" style="padding:8px 16px;font-size:14px">Save</button></div>
   <div class="hg"><div class="hl"><input id="hq" placeholder="Search company or code"><div id="hco"></div></div>
    <div class="hr"><div id="hti">Select a company</div>
     <div class="hf" id="hf"><button data-f="all" class="on">All</button><button data-f="invoice">Invoices</button><button data-f="receipt">Money receipts</button></div>
@@ -353,7 +351,7 @@ const ST={co:'Benchmark Solutions',addr1:'Ventura Iconia, Level 3, Holding 37 Ro
 const ST0=Object.assign({},ST);
 const STAT=[['accName','Account Name'],['accNo','Account no'],['bank','Bank'],['branch','Branch'],['routing','Routing Number'],['swift','Swift code'],['tin','TIN'],['bin','BIN'],['signer','Signatory name'],['title','Signatory title']];
 // ---- Cloudflare number sync: paste your Worker URL below (leave '' to work without sync) ----
-const SYNC={url:'https://bm-number-counter.rezwan-bensol.workers.dev',pad:3,pass:true};
+const SYNC={url:'https://bm-number-counter.rezwan-bensol.workers.dev',pad:3};
 const S={type:'invoice',gen:null,touched:{},lock:{},note:'',f:{date:today(),name:'',address:'',office:'',advance:'',recNo:'',code:'',invNo:'',desc:'',amount:'',mode:'excl',vat:ST.vat,purpose:'',account:'',method:'Cash',chq:''}};
 const FIELDS={
  invoice:[['name','Factory name','text','ABC Company Ltd.'],['address','Factory address','ta','Plot 00, Road 00, Sample Industrial Area, City-0000'],['office','Office address (optional)','ta','Suite 00, Level 0, Example Tower, Sample Road, City-0000'],['date','Date','date'],['code','File code (auto)','text'],['invNo','Invoice number (auto)','text'],['desc','Item description (auto, can be multiple lines)','ta'],['amount','Amount (BDT)','text','10000'],['mode','The amount above is','sel',[['excl','Excluding VAT (VAT will be added)'],['incl','Including VAT (grand total)']]],['vat','VAT %','text'],['advance','Advance received at work order (optional)','text','e.g. 20000']],
@@ -458,19 +456,16 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>enter(b.dataset.
 $('homeLink').onclick=()=>{document.body.classList.add('home');FX.start();scrollTo(0,0)};
 let PF=false;
 /* ===== Cloudflare number sync (invoice / receipt numbers continue per company code) ===== */
-const PASSK='bm_sync_pass';
-const getPass=()=>{try{return localStorage.getItem(PASSK)||''}catch(e){return''}};
-const setPass=v=>{try{localStorage.setItem(PASSK,v)}catch(e){}};
+try{localStorage.removeItem('bm_sync_pass')}catch(e){}   // clear any passcode saved by older versions
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,20);
-const syncOn=()=>!!(SYNC.url&&getPass());
+const syncOn=()=>!!SYNC.url;
 let seq={},seqKey='',seqTimer=0;
 function nn(t){const k=normCode(S.f.code);if(!k)return '';const n=(seqKey===k&&seq[t]!=null)?seq[t]+1:1;return k+(t==='invoice'?'-EA-':'-MR-')+String(n).padStart(SYNC.pad,'0')}
-async function api(path,opt){const r=await fetch(SYNC.url.replace(/\/$/,'')+path,Object.assign({headers:{'Content-Type':'application/json','X-Passcode':getPass()}},opt));let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+async function api(path,opt){const r=await fetch(SYNC.url.replace(/\/$/,'')+path,Object.assign({headers:{'Content-Type':'application/json'}},opt));let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
 function setState(t,ok){const e=$('syncState'),d=$('syncDot');if(e)e.textContent=t;if(d){d.hidden=false;d.className='tag';d.textContent=ok?'☁ sync on':'☁ sync off';d.style.opacity=ok?'1':'.65'}}
 function scheduleSeq(){clearTimeout(seqTimer);seqTimer=setTimeout(refreshSeq,400)}
 async function refreshSeq(){
  if(!SYNC.url)return;
- if(!getPass()){setState('Enter the passcode to turn on number sync.',false);return}
  const k=normCode(S.f.code);if(!k){seq={};seqKey='';return}
  try{const r=await api('/peek?k='+encodeURIComponent(k));if(k!==normCode(S.f.code))return;
   seq={invoice:r.invoice||0,receipt:r.receipt||0};seqKey=k;
@@ -492,16 +487,12 @@ async function commitNumber(){
  if(r.number!==cur){f[fk]=r.number;const e=$('f_'+fk);if(e)e.value=r.number;if(body.mode==='auto')S.note='number '+cur+' was already taken, used '+r.number;renderPaper();$('fn').textContent=fname()}}
 async function secureNumber(){
  try{await commitNumber();return true}
- catch(e){$('msg').textContent='Number sync failed: '+(e.message||e)+'. Check the passcode and connection, or clear the passcode to work offline.';return false}}
+ catch(e){$('msg').textContent='Number sync failed: '+(e.message||e)+'. Check the internet connection and try again.';return false}}
 function initSync(){
  if(!SYNC.url)return;
- $('sync').hidden=false;document.querySelectorAll('.hist').forEach(e=>e.hidden=false);const inp=$('syncPass');inp.value=getPass();
- $('syncSave').onclick=async()=>{setPass(inp.value.trim());
-  if(!getPass()){setState('Passcode removed. Working offline: numbers are not synced.',false);return}
-  setState('Checking…',true);
-  try{await api('/health');setState('Connected.',true);refreshSeq()}catch(e){setState('Could not connect: '+(e.message||e),false)}};
- if(getPass()){setState('Passcode saved. Type a company name to load its next number.',true);refreshSeq()}
- else setState('Enter the passcode to turn on number sync.',false)}
+ $('sync').hidden=false;document.querySelectorAll('.hist').forEach(e=>e.hidden=false);
+ setState('Checking…',true);
+ api('/health').then(()=>{setState('Connected. Type a company name to load its next number.',true);refreshSeq()}).catch(e=>setState('Could not connect: '+(e.message||e),false))}
 async function printDoc(){
  if(!await secureNumber())return;
  const css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n');
@@ -523,8 +514,7 @@ let HC=[],HK='',HT='all',HD=[];
 const hmsg=t=>{$('hmsg').textContent=t||''};
 const docData=()=>JSON.stringify({f:S.f,st:ST});
 const fdt=v=>v?String(v).slice(0,10).split('-').reverse().join('/'):'';
-function showHist(){if(!SYNC.url)return;$('hv').hidden=false;document.body.style.overflow='hidden';$('hpass').hidden=!!getPass();
- if(getPass())loadCos();else hmsg('Enter the passcode to see saved documents.')}
+function showHist(){if(!SYNC.url)return;$('hv').hidden=false;document.body.style.overflow='hidden';loadCos()}
 function closeHist(){$('hv').hidden=true;document.body.style.overflow=''}
 async function loadCos(){hmsg('Loading…');
  try{HC=(await api('/companies')).companies||[];hmsg(HC.length?'':'No saved documents yet. A document is saved when you download or print it.');drawCos()}
@@ -551,7 +541,6 @@ $('hx').onclick=closeHist;$('hv').onclick=e=>{if(e.target===$('hv'))closeHist()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hv').hidden)closeHist()});
 $('hq').oninput=drawCos;
 $('hf').querySelectorAll('button').forEach(b=>b.onclick=()=>{HT=b.dataset.f;$('hf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawDocs()});
-$('hpb').onclick=()=>{setPass($('hpw').value.trim());if(!getPass())return;$('hpass').hidden=true;if($('syncPass'))$('syncPass').value=getPass();loadCos();refreshSeq()};
 buildForm();autos();changed();initSync();FX.start();
 </script>
 </body>
